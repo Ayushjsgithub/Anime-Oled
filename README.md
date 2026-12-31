@@ -23,7 +23,7 @@ Anime That Glows in the Dark. A premium, AMOLED-friendly anime wallpaper discove
 - **HTML5:** Semantic structure.
 - **Vanilla CSS:** Custom properties (variables), Flexbox, Grid, and Glassmorphism effects.
 - **JavaScript (ES6+):** Pure JS for DOM manipulation, API fetching, and asynchronous operations.
-- **API:** Powered by [waifu.im](https://waifu.im), [nekos.best](https://nekos.best) and [Danbooru](https://danbooru.donmai.us) / [Safebooru](https://safebooru.org).
+- **API:** Powered by [waifu.best](https://waifu.best), [nekos.best](https://nekos.best) and [Danbooru](https://danbooru.donmai.us) / [Safebooru](https://safebooru.org).
 
 ## 🚀 Getting Started
 
@@ -45,7 +45,7 @@ Anime That Glows in the Dark. A premium, AMOLED-friendly anime wallpaper discove
 ## 📜 Credits
 
 - Built with ❤️
-- Images provided by the [waifu.im API](https://docs.waifu.im/docs/intro), [nekos.best](https://nekos.best) and [Danbooru](https://danbooru.donmai.us) / [Safebooru](https://safebooru.org).
+- Images provided by the [waifu.best API](https://api.waifu.best/images), [nekos.best](https://nekos.best) and [Danbooru](https://danbooru.donmai.us) / [Safebooru](https://safebooru.org).
 
 ---
 

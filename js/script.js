@@ -1,26 +1,26 @@
 /* ─── CONFIG ─────────────────────────────────────────────────
  *  All available categories for SFW and NSFW modes.
- *  Source: https://docs.waifu.im/docs/tags
+ *  Source: https://api.waifu.best/images
  * ─────────────────────────────────────────────────────────── */
 const categories = {
     sfw: [
-        { id: 'waifu', name: 'Waifu', api: 'waifu.im', tag: 'waifu' },
-        { id: 'maid', name: 'Maid', api: 'waifu.im', tag: 'maid' },
-        { id: 'uniform', name: 'Uniform', api: 'waifu.im', tag: 'uniform' },
-        { id: 'selfies', name: 'Selfies', api: 'waifu.im', tag: 'selfies' },
-        { id: 'genshin', name: 'Genshin', api: 'waifu.im', tag: 'genshin-impact' },
-        { id: 'rem', name: 'Rem', api: 'waifu.im', tag: 'rem' },
+        { id: 'waifu', name: 'Waifu', api: 'waifu.best', tag: 'waifu' },
+        { id: 'maid', name: 'Maid', api: 'waifu.best', tag: 'maid' },
+        { id: 'uniform', name: 'Uniform', api: 'waifu.best', tag: 'uniform' },
+        { id: 'selfies', name: 'Selfies', api: 'waifu.best', tag: 'selfies' },
+        { id: 'genshin', name: 'Genshin', api: 'waifu.best', tag: 'genshin-impact' },
+        { id: 'rem', name: 'Rem', api: 'waifu.best', tag: 'rem' },
         { id: 'nekos_catgirl', name: 'Catgirl (Nekos)', api: 'nekos.best', tag: 'neko' },
         { id: 'nekos_foxgirl', name: 'Foxgirl (Nekos)', api: 'nekos.best', tag: 'kitsune' },
         { id: 'nekos_random', name: 'Random (Nekos)', api: 'nekos.best', tag: 'waifu' }
     ],
     nsfw: [
-        { id: 'ero', name: 'Ero', api: 'waifu.im', tag: 'ero' },
-        { id: 'ecchi', name: 'Ecchi', api: 'waifu.im', tag: 'ecchi' },
-        { id: 'oppai', name: 'Oppai', api: 'waifu.im', tag: 'oppai' },
-        { id: 'hentai', name: 'Hentai', api: 'waifu.im', tag: 'hentai' },
-        { id: 'milf', name: 'Milf', api: 'waifu.im', tag: 'milf' },
-        { id: 'ass', name: 'Ass', api: 'waifu.im', tag: 'ass' },
+        { id: 'ero', name: 'Ero', api: 'waifu.best', tag: 'ero' },
+        { id: 'ecchi', name: 'Ecchi', api: 'waifu.best', tag: 'ecchi' },
+        { id: 'oppai', name: 'Oppai', api: 'waifu.best', tag: 'oppai' },
+        { id: 'hentai', name: 'Hentai', api: 'waifu.best', tag: 'hentai' },
+        { id: 'milf', name: 'Milf', api: 'waifu.best', tag: 'milf' },
+        { id: 'ass', name: 'Ass', api: 'waifu.best', tag: 'ass' },
         { id: 'nekos_catgirl', name: 'Catgirl (Nekos)', api: 'nekos.best', tag: 'neko' },
         { id: 'nekos_foxgirl', name: 'Foxgirl (Nekos)', api: 'nekos.best', tag: 'kitsune' },
         { id: 'nekos_random', name: 'Random (Nekos)', api: 'nekos.best', tag: 'waifu' }
@@ -229,7 +229,7 @@ async function getAnime() {
         apiUrl = `https://nekos.best/api/v2/${selectedCategory.tag}?amount=20`;
     } else {
         const isNsfw = typeToggle.checked ? 'True' : 'False';
-        apiUrl = `https://api.waifu.im/images?IncludedTags=${selectedCategory.tag}&IsNsfw=${isNsfw}&PageSize=30`;
+        apiUrl = `https://api.waifu.best/images?IncludedTags=${selectedCategory.tag}&IsNsfw=${isNsfw}&PageSize=30`;
     }
 
     console.debug(`[API] Fetching collection: ${apiUrl}`);
@@ -254,7 +254,7 @@ async function getAnime() {
             fetchedUrls = data.filter(item => item.file_url).map(item => item.file_url);
         } else if (selectedCategory.api === 'nekos.best' && data.results && data.results.length > 0) {
             fetchedUrls = data.results.map(item => item.url);
-        } else if (selectedCategory.api === 'waifu.im' && data.items && data.items.length > 0) {
+        } else if (selectedCategory.api === 'waifu.best' && data.items && data.items.length > 0) {
             fetchedUrls = data.items.map(item => item.url);
         }
 
